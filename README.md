@@ -1,15 +1,16 @@
 # Automated Warehouse Box Damage Inspection
 
-A comparative computer vision benchmark evaluating **VGG19**, **ResNet50**, and **MobileNetV3** for real-time binary classification (Damaged vs. Intact shipping boxes) under simulated conveyor-belt latency and memory constraints.
+A personal deep learning project comparing **VGG19** and **ResNet50** for binary image classification (**Damaged** vs. **Intact** shipping boxes) in an automated warehouse inspection scenario.
 
 ## Motivation & Background
-While studying CNN architectures—including layer-wise parameter calculations, vanishing gradients, Global Average Pooling, and transfer learning—this project was built to bridge theory and production constraints:
-- **Why not always use the largest model?** Exploring how VGG19's dense fully connected layers create severe memory bottlenecks.
-- **How do modern architectures scale?** Contrasting ResNet50's residual blocks with MobileNetV3's inverted residuals and depthwise separable convolutions.
+While studying the fundamentals of Convolutional Neural Networks—including layer-wise parameter calculations, vanishing gradients, network degradation, and transfer learning—I built this project to test architectural trade-offs on a practical computer vision problem:
+- **The Cost of Dense Layers:** Exploring how VGG19's heavy fully connected layers (`fc6`, `fc7`) drive up parameter counts and memory usage.
+- **Why Residual Learning Works:** Seeing how ResNet50's skip connections and Global Average Pooling improve training stability and efficiency without massive dense layers.
 
-## Key Takeaways
-1. **Latency & Memory Trade-offs:** MobileNetV3 achieves competitive classification accuracy with drastically lower inference latency and model size, making it ideal for edge hardware on high-speed conveyor lines.
-2. **Transfer Learning Efficiency:** Freezing pre-trained convolutional backbones preserves low-level edge and texture detectors (crucial for spotting dents, tears, and crushed corners) while minimizing training time on limited defect datasets.
+## Experiment Progression & Key Takeaways
+1. **The Initial Challenge:** In my baseline runs, VGG19 and ResNet50 performed nearly identically. With limited training epochs and a small raw dataset, architecture alone did not create a performance gap.
+2. **Overcoming the Bottleneck:** Increasing the number of training epochs gave deeper layers room to converge, while adding **data augmentation** (rotations, flips, and spatial variations) prevented overfitting and helped the models generalize across different box angles and conditions.
+3. **Reaching 75% Validation Accuracy:** Combining longer training, data augmentation, and transfer learning (freezing early edge and texture detectors) lifted validation accuracy to **75%**, with ResNet50 achieving it at a fraction of VGG19's parameter overhead.
 
 ## Repository Contents
-- `box_damage_inspection.ipynb` — End-to-end training, evaluation, and parameter/latency comparison across VGG19, ResNet50,
+- `Warehouse_package_detection_cnn.ipynb` — End-to-end preprocessing, data augmentation, transfer learning, and evaluation comparing VGG19 and ResNet50.
